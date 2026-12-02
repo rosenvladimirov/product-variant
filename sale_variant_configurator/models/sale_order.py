@@ -53,6 +53,7 @@ class SaleOrderLine(models.Model):
             if (
                 vals.get("order_id")
                 and not vals.get("product_id")
+                and not vals.get("is_downpayment")
                 and not vals.get("display_type")
                 and vals.get("product_tmpl_id")
             ):
@@ -68,8 +69,7 @@ class SaleOrderLine(models.Model):
         res = super()._get_product_description(
             template=template, product=product, product_attributes=product_attributes
         )
-        product = self.product_id.with_context(lang=self.order_partner_id.lang)
-        if product.description_sale:
+        if product and product.description_sale:
             res = (res or "") + "\n" + product.description_sale
         return res
 
@@ -79,7 +79,7 @@ class SaleOrderLine(models.Model):
         return super()._compute_price_unit()
 
     @api.depends("product_tmpl_id")
-    def _compute_tax_id(self):
+    def _compute_tax_ids(self):
         # Fill taxes when no product is yet defined
         lines_with_template = self.filtered(
             lambda x: x.product_tmpl_id and not x.product_id
@@ -90,20 +90,20 @@ class SaleOrderLine(models.Model):
                 lambda r, line=line: not line.company_id
                 or r.company_id == line.company_id
             )
-            line.tax_id = fiscal_position.map_tax(taxes) if fiscal_position else taxes
+            line.tax_ids = fiscal_position.map_tax(taxes) if fiscal_position else taxes
         self -= lines_with_template
-        return super()._compute_tax_id()
+        return super()._compute_tax_ids()
 
     @api.depends("product_tmpl_id")
-    def _compute_product_uom(self):
-        # Fill product_uom when no product is yet defined
+    def _compute_product_uom_id(self):
+        # Fill product_uom_id when no product is yet defined
         lines_with_template = self.filtered(
             lambda x: x.product_tmpl_id and not x.product_id
         )
         for line in lines_with_template:
-            line.product_uom = line.product_tmpl_id.uom_id
+            line.product_uom_id = line.product_tmpl_id.uom_id
         self -= lines_with_template
-        return super()._compute_product_uom()
+        return super()._compute_product_uom_id()
 
     @api.depends("product_tmpl_id")
     def _compute_allowed_uom_ids(self):

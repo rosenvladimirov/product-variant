@@ -10,15 +10,15 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-12-23 03:56+0000\n"
-"PO-Revision-Date: 2024-02-14 19:35+0000\n"
-"Last-Translator: Ivorra78 <informatica@totmaterial.es>\n"
+"PO-Revision-Date: 2026-11-11 12:46+0000\n"
+"Last-Translator: Carlos Dauden <carlos.dauden@tecnativa.com>\n"
 "Language-Team: Spanish (https://www.transifex.com/oca/teams/23907/es/)\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 5.15.2\n"
 
 #. module: product_variant_configurator
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__product_variant_count
@@ -114,7 +114,7 @@ msgstr ""
 #. module: product_variant_configurator
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__cost_currency_id
 msgid "Cost Currency"
-msgstr "Coste Divisa"
+msgstr "Coste Moneda"
 
 #. module: product_variant_configurator
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__service_tracking
@@ -140,7 +140,7 @@ msgstr "Creado en"
 #. module: product_variant_configurator
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__currency_id
 msgid "Currency"
-msgstr "Divisa"
+msgstr "Moneda"
 
 #. module: product_variant_configurator
 #: model:ir.model.fields,help:product_variant_configurator.field_product_product__supplier_taxes_id
@@ -273,6 +273,11 @@ msgid "Last Updated on"
 msgstr "Última actualización en"
 
 #. module: product_variant_configurator
+#: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__list_price
+msgid "List Price"
+msgstr "Lista de Precios"
+
+#. module: product_variant_configurator
 #: model:ir.model.fields,help:product_variant_configurator.field_product_product__service_type
 msgid ""
 "Manually set quantities on order: Invoice based on the manually entered "
@@ -374,11 +379,6 @@ msgid ""
 msgstr ""
 "Precio extra: Precio extra de la variante sobre el precio de venta con este "
 "valor de atributo. Ej. precio extra 200, 1000 + 200 = 1200."
-
-#. module: product_variant_configurator
-#: model:ir.model.fields,help:product_variant_configurator.field_product_product__list_price
-msgid "Price at which the product is sold to customers."
-msgstr "Precio de venta del producto a los clientes."
 
 #. module: product_variant_configurator
 #: model:ir.model,name:product_variant_configurator.model_product_pricelist
@@ -514,11 +514,6 @@ msgstr "Descripción de las ventas"
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__sale_line_warn_msg
 msgid "Sales Order Line Warning"
 msgstr ""
-
-#. module: product_variant_configurator
-#: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__list_price
-msgid "Sales Price"
-msgstr "Precio de venta"
 
 #. module: product_variant_configurator
 #: model:ir.model.fields,field_description:product_variant_configurator.field_product_product__taxes_id
@@ -683,6 +678,12 @@ msgstr ""
 "Tiene que rellenar los siguientes atributos:\n"
 "%s"
 
+#~ msgid "Price at which the product is sold to customers."
+#~ msgstr "Precio de venta del producto a los clientes."
+
+#~ msgid "Sales Price"
+#~ msgstr "Precio de venta"
+
 #~ msgid ""
 #~ "A storable product is a product for which you manage stock. The Inventory "
 #~ "app has to be installed.\n"
@@ -719,9 +720,6 @@ msgstr ""
 
 #~ msgid "Favorite"
 #~ msgstr "Favorito"
-
-#~ msgid "List Price"
-#~ msgstr "Lista de Precios"
 
 #~ msgid "Message for Sales Order Line"
 #~ msgstr "Mensaje para línea de pedido de ventas"
