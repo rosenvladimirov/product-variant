@@ -73,7 +73,8 @@ class TestArchiveAttributeValue(BaseCommon):
             ]
         )
         cls.red_pen = pen_template_value.ptav_product_variant_ids
-        cls.order = cls.env.ref("sale.sale_order_1")
+        # в 19 демо данните не се зареждат по подразбиране
+        cls.order = cls.env["sale.order"].create({"partner_id": cls.partner.id})
 
     @classmethod
     def _create_sale_order_lines(cls, products):
